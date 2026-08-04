@@ -1,0 +1,25 @@
+panel,group,method,value
+LINK,SBP geometry,Nested linear,0.020093010003898557
+LINK,SBP + history,Nested linear,0.008732923156297319
+LINK,TCR geometry,Nested linear,0.011552790320576477
+LINK,TCR + history,Nested linear,0.00419769664865367
+LINK,SBP geometry,Block penalties,0.019236895230883663
+LINK,SBP + history,Block penalties,0.008553876485111767
+LINK,TCR geometry,Block penalties,0.011023629536015933
+LINK,TCR + history,Block penalties,0.004101637725889528
+LINK,SBP geometry,Nonlinear context,0.017332138297402426
+LINK,SBP + history,Nonlinear context,0.006626650472441267
+LINK,TCR geometry,Nonlinear context,0.009488587195638672
+LINK,TCR + history,Nonlinear context,0.002739043014625648
+LINK,SBP geometry,Neural RFF,0.0036085102635334504
+LINK,SBP + history,Neural RFF,0.0011148283557725165
+LINK,TCR geometry,Neural RFF,
+LINK,TCR + history,Neural RFF,
+NLB,MC_Maze,Nested linear,0.000513147293947
+NLB,MC_RTT,Nested linear,0.0684600125121925
+NLB,MC_Maze,Block penalties,0.000456050926502
+NLB,MC_RTT,Block penalties,0.069019431770562
+NLB,MC_Maze,Nonlinear context,-0.0002434897097367
+NLB,MC_RTT,Nonlinear context,0.046190938027852
+NLB,MC_Maze,Neural RFF,4.479870626958403e-05
+NLB,MC_RTT,Neural RFF,0.0168508465083111
