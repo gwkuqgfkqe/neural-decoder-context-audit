@@ -1,0 +1,81 @@
+{
+  "contexts": [
+    "phase_only",
+    "condition_phase",
+    "geometry_additive",
+    "geometry_tensor",
+    "causal_history"
+  ],
+  "summary": {
+    "phase_only": {
+      "mean_gain": 0.30683427317454026,
+      "positive_sessions": 18,
+      "task_means": {
+        "CO": {
+          "context_r2": 0.008382551472409232,
+          "gain": 0.3011926311809833
+        },
+        "RD": {
+          "context_r2": 0.005460673545429507,
+          "gain": 0.31247591516809714
+        }
+      }
+    },
+    "condition_phase": {
+      "mean_gain": 0.05793921143971311,
+      "positive_sessions": 18,
+      "task_means": {
+        "CO": {
+          "context_r2": 0.40643153438247376,
+          "gain": 0.06567429637033262
+        },
+        "RD": {
+          "context_r2": 0.45238540484049306,
+          "gain": 0.05020412650909359
+        }
+      }
+    },
+    "geometry_additive": {
+      "mean_gain": 0.03875803768180645,
+      "positive_sessions": 18,
+      "task_means": {
+        "CO": {
+          "context_r2": 0.46212321666572403,
+          "gain": 0.04427951766077072
+        },
+        "RD": {
+          "context_r2": 0.5175494121166473,
+          "gain": 0.03323655770284218
+        }
+      }
+    },
+    "geometry_tensor": {
+      "mean_gain": 0.0200930100038986,
+      "positive_sessions": 18,
+      "task_means": {
+        "CO": {
+          "context_r2": 0.5702238523237066,
+          "gain": 0.019332768507509673
+        },
+        "RD": {
+          "context_r2": 0.5999394848163858,
+          "gain": 0.020853251500287533
+        }
+      }
+    },
+    "causal_history": {
+      "mean_gain": 0.00873292315629736,
+      "positive_sessions": 17,
+      "task_means": {
+        "CO": {
+          "context_r2": 0.6616702976716042,
+          "gain": 0.007663105374295897
+        },
+        "RD": {
+          "context_r2": 0.6838811126095783,
+          "gain": 0.009802740938298823
+        }
+      }
+    }
+  }
+}
