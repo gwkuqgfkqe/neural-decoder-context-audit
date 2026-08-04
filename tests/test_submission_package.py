@@ -25,6 +25,16 @@ IGNORED_PARTS = {
 }
 
 
+def ignored_package_path(path: Path) -> bool:
+    """Return whether a generated or environment path is outside the package audit."""
+    relative = path.relative_to(ROOT)
+    return (
+        path.name.startswith("._")
+        or path.suffix == ".pyc"
+        or any(part in IGNORED_PARTS for part in relative.parts)
+    )
+
+
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -49,12 +59,7 @@ def package_files() -> set[str]:
         if not path.is_file():
             continue
         relative = path.relative_to(ROOT)
-        if (
-            path.name.startswith("._")
-            or path.suffix == ".pyc"
-            or any(part in IGNORED_PARTS for part in relative.parts)
-            or relative.as_posix() == "CHECKSUMS.sha256"
-        ):
+        if ignored_package_path(path) or relative.as_posix() == "CHECKSUMS.sha256":
             continue
         paths.add(relative.as_posix())
     return paths
@@ -76,7 +81,7 @@ class SubmissionPackageTests(unittest.TestCase):
                 self.assertTrue(math.isfinite(value))
 
         for path in ROOT.rglob("*.json"):
-            if path.name.startswith("._"):
+            if ignored_package_path(path):
                 continue
             value = json.loads(
                 path.read_text(encoding="utf-8"), parse_constant=reject
@@ -95,7 +100,7 @@ class SubmissionPackageTests(unittest.TestCase):
         for path in ROOT.rglob("*"):
             if (
                 not path.is_file()
-                or path.name.startswith("._")
+                or ignored_package_path(path)
                 or path.suffix.lower() not in text_suffixes
                 or path == Path(__file__).resolve()
             ):
@@ -234,7 +239,7 @@ class SubmissionPackageTests(unittest.TestCase):
             re.compile(r"sk-[A-Za-z0-9]{20,}"),
         )
         for path in ROOT.rglob("*"):
-            if not path.is_file() or path.name.startswith("._"):
+            if not path.is_file() or ignored_package_path(path):
                 continue
             self.assertNotIn(path.suffix.lower(), forbidden_suffixes)
             if path.suffix.lower() not in {".md", ".py", ".toml", ".txt", ".json", ".csv"}:
