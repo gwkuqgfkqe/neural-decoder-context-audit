@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neural-evidence"
+version = "0.1.0"
+description = "Context-conditional neural-gain audits and controls for brain-behavior decoding"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "numpy>=2.3,<2.4",
+  "pandas>=2.2,<4",
+  "scipy>=1.13,<2",
+  "scikit-learn>=1.5,<2",
+  "matplotlib>=3.9,<4",
+  "pynwb>=3.0,<5",
+  "h5py>=3.10,<4",
+  "pypdf>=6.10,<7",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

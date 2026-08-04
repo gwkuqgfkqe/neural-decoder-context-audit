@@ -1,0 +1,12 @@
+# Tested submission-reproduction environment (Python 3.12).
+# The original analysis environment is preserved separately in
+# requirements-original-analysis.txt.
+numpy==2.3.5
+pandas==2.3.3
+scipy==1.16.3
+scikit-learn==1.8.0
+matplotlib==3.10.8
+h5py==3.15.1
+pynwb==3.1.3
+hdmf==4.2.0
+pypdf==6.10.0
