@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.1",
+  "datasets": {
+    "000129": {
+      "version": "0.241017.1444",
+      "license": "CC-BY-4.0"
+    },
+    "000139": {
+      "version": "0.220113.0408",
+      "license": "CC-BY-4.0"
+    },
+    "001201": {
+      "version": "0.251023.2336",
+      "license": "CC-BY-4.0"
+    }
+  },
+  "nlb": [
+    {
+      "dataset": "MC_RTT",
+      "dandiset": "000129",
+      "asset_id": "2ae6bf3c-788b-4ece-8c01-4b4a5680b25b",
+      "output": "mc_rtt/sub-Indy_desc-train_behavior+ecephys.nwb",
+      "size_bytes": 49764168,
+      "sha256": "2f78db62bd4d68b9bc737444f72bc2dfe475d7390dd7a54848aaf6a6a6ba8da5"
+    },
+    {
+      "dataset": "MC_Maze-medium",
+      "dandiset": "000139",
+      "asset_id": "7ef450a8-8684-42e2-8598-cd38ca2b2e50",
+      "output": "mc_maze_m/sub-Jenkins_ses-medium_desc-train_behavior+ecephys.nwb",
+      "size_bytes": 76604764,
+      "sha256": "3852799f85f662f1cacadb0d758ba8fa0dc6cca318f46c9b131978adf1baffb6"
+    }
+  ],
+  "link": [
+    {
+      "identifier": "2021-10-15_CO_nwb",
+      "dandiset": "001201",
+      "asset_id": "5c74bad7-55be-47a6-b754-c77654064981",
+      "output": "link/sub-Monkey-N_ses-20211015_obj-1wbkdus_ecephys.nwb",
+      "size_bytes": 35593442,
+      "sha256": "4d3704a231bb298b4e201a80971dd596964d3ef88d792d1d5b056a0616bc807d"
+    },
+    {
+      "identifier": "2021-10-15_RD_nwb",
+      "dandiset": "001201",
+      "asset_id": "f81be45c-95bc-4723-bc03-ecc1da82bc76",
+      "output": "link/sub-Monkey-N_ses-20211015_obj-a6r2sq_ecephys.nwb",
+      "size_bytes": 43691218,
+      "sha256": "b55ae5e87c6eb47903a7840c9076b7c3ad4de94714f0aa644b40734e086b826b"
+    },
+    {
+      "identifier": "2022-02-25_CO_nwb",
+      "dandiset": "001201",
+      "asset_id": "e547eaf4-8806-46be-bb7a-22e5163c4173",
+      "output": "link/sub-Monkey-N_ses-20220225_obj-1o8kg92_ecephys.nwb",
+      "size_bytes": 38810898,
+      "sha256": "043f42b500984af28e9195266d2462bb5b99a342d7a4d02f7f04e100d456b862"
+    },
+    {
+      "identifier": "2022-02-25_RD_nwb",
+      "dandiset": "001201",
+      "asset_id": "cb6fd7f2-7488-43e6-aa6c-75f6b69bb46b",
+      "output": "link/sub-Monkey-N_ses-20220225_obj-1n9hlgs_ecephys.nwb",
+      "size_bytes": 44174402,
+      "sha256": "5d227d716cc2f50bf22f59d24579b491fc2f61327cdf1b5ea243c58cb6a08239"
+    },
+    {
+      "identifier": "2022-04-08_CO_nwb",
+      "dandiset": "001201",
+      "asset_id": "f532040a-38b5-4c6e-86c1-53c1b6d64b35",
+      "output": "link/sub-Monkey-N_ses-20220408_obj-1n84koa_ecephys.nwb",
+      "size_bytes": 36495528,
+      "sha256": "3a29d434fcb906f999318ea03933a7fb60be8718a83b00c348537b29e8f0f854"
+    },
+    {
+      "identifier": "2022-04-08_RD_nwb",
+      "dandiset": "001201",
+      "asset_id": "f74664b2-2cd5-412d-b80a-aaebc1680846",
+      "output": "link/sub-Monkey-N_ses-20220408_obj-1owcs5m_ecephys.nwb",
+      "size_bytes": 40718136,
+      "sha256": "5ec93d55c8144d16b5772baa23821481b8d5372f8fd40b9707c31aa315719646"
+    },
+    {
+      "identifier": "2022-04-15_CO_nwb",
+      "dandiset": "001201",
+      "asset_id": "0d7d9ed7-12f2-434d-8fde-a82170b9850c",
+      "output": "link/sub-Monkey-N_ses-20220415_obj-1ro3kfu_ecephys.nwb",
+      "size_bytes": 36792872,
+      "sha256": "3da8e41298c33adb5dc200aaeb749e4ea4caa8655e9d7612534d64dc33023bd5"
+    },
+    {
+      "identifier": "2022-04-15_RD_nwb",
+      "dandiset": "001201",
+      "asset_id": "185c94e6-6bbc-432f-bc98-3f38aa56aae7",
+      "output": "link/sub-Monkey-N_ses-20220415_obj-y4c3g5_ecephys.nwb",
+      "size_bytes": 40519368,
+      "sha256": "5d1530fb4b7ead33f17d07288a25c42986796b9787b5b3485aa840629fcc6560"
+    },
+    {
+      "identifier": "2022-04-29_CO_nwb",
+      "dandiset": "001201",
+      "asset_id": "a1e1e718-fa4e-4c11-9ed9-6ee3fa14e8bf",
+      "output": "link/sub-Monkey-N_ses-20220429_obj-1qhe815_ecephys.nwb",
+      "size_bytes": 36463208,
+      "sha256": "e5a8d1c39faf9bbfc176f04166a30344fe3233b19afc950cafe4d4b630bcff02"
+    },
+    {
+      "identifier": "2022-04-29_RD_nwb",
+      "dandiset": "001201",
+      "asset_id": "8bb9ee42-2cb3-41d4-a7fc-9f7725ac1e6e",
+      "output": "link/sub-Monkey-N_ses-20220429_obj-1fu8b25_ecephys.nwb",
+      "size_bytes": 40209096,
+      "sha256": "35043cc81bc1aabcb789796643f18c45b1a0dbce5d299ca14c9e2f7c5e2a12cf"
+    },
+    {
+      "identifier": "2022-05-13_CO_nwb",
+      "dandiset": "001201",
+      "asset_id": "6ab81f42-d233-44f9-a710-65898c393cd8",
+      "output": "link/sub-Monkey-N_ses-20220513_obj-yotjar_ecephys.nwb",
+      "size_bytes": 38546232,
+      "sha256": "5460ea948b1999c8ccb1722608bbdf9e37527340a2d90d59f43badca8fbecd18"
+    },
+    {
+      "identifier": "2022-05-13_RD_nwb",
+      "dandiset": "001201",
+      "asset_id": "b52bd630-c21c-41dc-8642-f1afadc830a2",
+      "output": "link/sub-Monkey-N_ses-20220513_obj-nedbdh_ecephys.nwb",
+      "size_bytes": 41190680,
+      "sha256": "2c51451fc71ab2e9597e2d75f217666f3b24696cd7f5926856291d614c8a3aac"
+    },
+    {
+      "identifier": "2022-08-10_CO_nwb",
+      "dandiset": "001201",
+      "asset_id": "d214f645-ea74-467a-9b1d-f27b55c99e7d",
+      "output": "link/sub-Monkey-N_ses-20220810_obj-1h8xjhp_ecephys.nwb",
+      "size_bytes": 36348114,
+      "sha256": "2867002f78bb053267158d71c6cd5b24000b3cba19ffcb8c4cf61515df6f0793"
+    },
+    {
+      "identifier": "2022-08-10_RD_nwb",
+      "dandiset": "001201",
+      "asset_id": "c8975613-614f-4711-b7ff-85782267ee15",
+      "output": "link/sub-Monkey-N_ses-20220810_obj-hjf8k2_ecephys.nwb",
+      "size_bytes": 38259842,
+      "sha256": "eabed93ae1cdedc15f10edee2e0b0c5ef082cb1295a522592901a20f7537fdb5"
+    },
+    {
+      "identifier": "2022-09-21_CO_nwb",
+      "dandiset": "001201",
+      "asset_id": "61bcb912-f74c-417a-82b7-a98d44c1495c",
+      "output": "link/sub-Monkey-N_ses-20220921_obj-1k78ex8_ecephys.nwb",
+      "size_bytes": 37046584,
+      "sha256": "b29b74e354d5966c0a2868e8b3fc11ee77220bb588ca3c4e9ba63fa68e7ea3ff"
+    },
+    {
+      "identifier": "2022-09-21_RD_nwb",
+      "dandiset": "001201",
+      "asset_id": "4b07deb8-a78e-4193-b7e4-09ecff4adb9a",
+      "output": "link/sub-Monkey-N_ses-20220921_obj-iknmjb_ecephys.nwb",
+      "size_bytes": 40747224,
+      "sha256": "2762be41b0176fa5b18ee3bac3ba0a1b0772586988f8eb9402518c8ea9694c09"
+    },
+    {
+      "identifier": "2022-11-02_CO_nwb",
+      "dandiset": "001201",
+      "asset_id": "3bad7753-8686-452b-ac46-18645a1e64f6",
+      "output": "link/sub-Monkey-N_ses-20221102_obj-ndh6o5_ecephys.nwb",
+      "size_bytes": 36187544,
+      "sha256": "74ba22081453e6e958f36e4d8ee48419dda8f701427475cd4c7a56761348bffa"
+    },
+    {
+      "identifier": "2022-11-02_RD_nwb",
+      "dandiset": "001201",
+      "asset_id": "a8d4ed18-f1d4-4d16-9e3c-bc234d14d2db",
+      "output": "link/sub-Monkey-N_ses-20221102_obj-3s4gm4_ecephys.nwb",
+      "size_bytes": 40377160,
+      "sha256": "69de5319ee934865035edce11867b3052f21fd8cf6e72344768e8be6482243f5"
+    }
+  ]
+}
