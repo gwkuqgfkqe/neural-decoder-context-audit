@@ -1,0 +1,46 @@
+{
+  "seeds": {
+    "20260802": {
+      "link_geometry_mean": 0.003608510263533493,
+      "link_geometry_task_means": {
+        "CO": 0.00401211235650184,
+        "RD": 0.0032049081705651447
+      },
+      "link_history_mean": 0.0011148283557725653,
+      "mc_maze_gain": 4.479870626958403e-05,
+      "mc_rtt_gain": 0.016850846508311108
+    },
+    "20260803": {
+      "link_geometry_mean": 0.004044197633270688,
+      "link_geometry_task_means": {
+        "CO": 0.003914149069007452,
+        "RD": 0.004174246197533922
+      },
+      "link_history_mean": 0.001418961316771824,
+      "mc_maze_gain": 7.72260807497757e-05,
+      "mc_rtt_gain": 0.01501241894720973
+    },
+    "20260804": {
+      "link_geometry_mean": 0.0031042345745060946,
+      "link_geometry_task_means": {
+        "CO": 0.0035144752863103673,
+        "RD": 0.0026939938627018223
+      },
+      "link_history_mean": 0.001213550655905251,
+      "mc_maze_gain": 0.00013864464051650192,
+      "mc_rtt_gain": 0.014907680694088455
+    }
+  },
+  "gates": {
+    "seed20260802_link_geometry_task_means_positive": true,
+    "seed20260802_maze_abs_gain_below_0_02": true,
+    "seed20260802_rtt_gain_positive": true,
+    "seed20260803_link_geometry_task_means_positive": true,
+    "seed20260803_maze_abs_gain_below_0_02": true,
+    "seed20260803_rtt_gain_positive": true,
+    "seed20260804_link_geometry_task_means_positive": true,
+    "seed20260804_maze_abs_gain_below_0_02": true,
+    "seed20260804_rtt_gain_positive": true
+  },
+  "all_gates_pass": true
+}
