@@ -1,107 +1,40 @@
-# Neural Decoder Context Audit
+# Motor cortical signals predict finger velocity beyond task geometry
 
-This archive supports the manuscript “A Context-Conditional Audit of
-Trial-Pairing-Dependent Neural Gain in Motor-Cortex Decoding.” It contains the
-analysis implementation, automated tests, public-data identifiers, split and
-fold-scope records, derived machine-readable results, figure/table source data,
-and exact reproduction instructions. It contains no raw neural recordings or
-confidential data.
+Motor cortical spiking-band power improved finger velocity predictions beyond the target, starting position and time within the trial in all 38 recording sessions from one macaque. Giving the decoder the preceding 100 ms of measured finger position reduced the additional neural gain in every session. The study also includes matched-trial replacements, simulations and continuous reaching in two other macaques.
 
-## Fixed JNE submission release
+[Article on bioRxiv](https://doi.org/10.64898/2026.08.04.742876) · [Complete code and data](https://github.com/gwkuqgfkqe/neural-decoder-context-audit/releases/download/finger-velocity-2026-11/Finger_Velocity_Code_and_Data.zip) · [Source code, session tables and figure data](Finger_Velocity_Analysis.zip)
 
-The repository accompanies the Journal of Neural Engineering submission. The
-tagged release `v1.0-jne-submission` fixes the code, tests, manifests, derived
-outputs, and figure/table source data used for the submitted manuscript. The
-single release ZIP is a portable copy of the same validated package.
+## Reproduce the figures and verify the scores
 
-## Contents
+Download and extract the complete code and data archive. Run the following commands from the directory containing its README. Python 3.12 and the package versions in its requirements file provide the tested environment.
 
-- `src/neural_evidence/`: estimators, public-data loaders, and strict
-  serialization helpers
-- `scripts/`: download, analysis, isolated figure rebuild, semantic comparison,
-  and frozen-artifact validation entry points
-- `tests/`: estimator, nesting, split, replacement, manifest, protocol, and
-  submission-package tests
-- `outputs/primary_analysis/`: frozen matched-seed, fully nested,
-  context-ladder, and prediction-source outputs
-- `outputs/confirmation_analysis/`: frozen independent LINK confirmation and
-  nonlinear-map sensitivity outputs
-- `submission_source/`: submitted vector figures and machine-readable
-  figure/table source data
-- `data/data_manifest.json`: versioned public assets, sizes, and SHA-256 hashes
-- `ANALYSIS_PROVENANCE.md`: development, primary, sensitivity, and confirmation
-  provenance
-- `REPRODUCE.md`: exact validation and end-to-end commands
+    python -m pip install -r requirements.txt
+    python article/make_figures.py
+    python analysis/finger_and_benchmarks/replay_predictions.py
+    python analysis/sensitivity/build_tables.py --analysis-root analysis/sensitivity/inputs --output rebuilt_tables
 
-## Figure numbering
+The first analysis command writes three PDFs to `article/figures/`. The second recomputes held-out scores from 346 saved linear predictions and verifies all 460 penalty selections. The third reconstructs nine sensitivity tables from the saved fit outputs. Give it a new output directory. The smaller source archive contains the software and session tables used for the figures. The complete archive adds the fit records, test predictions and reaching model coefficients.
 
-`submission_source/figure_numbering.json` records the mapping used in the final
-manuscript. In particular:
+## Figure data
 
-| Manuscript figure | Submitted file |
-|---|---|
-| Figure 5 | `figure5_estimator_sensitivity.pdf` |
-| Figure 6 | `figure6_confirmation.pdf` |
-| Figure 7 | `figure7_specification_sensitivity.pdf` |
-| Figure 8 | `figure8_practical_effects.pdf` |
+| Figure | Data in the archive | Unit of comparison |
+| --- | --- | --- |
+| 1. Finger velocity | `article/data/finger_trace.csv`, `link_development.csv`, `link_confirmation.csv` | Held-out trial or recording session |
+| 2. Trial replacement | `article/data/link_confirmation.csv`, `shared_geometry.csv` | Recording session or matched simulation seed |
+| 3. Continuous reaching | `article/data/reaching_early.csv`, `reaching_capped.csv`, `reaching_later.csv` | Recording date within one animal |
 
-The filenames describe the final manuscript numbering; the plotted values and
-graphics are unchanged from the frozen submission figures.
+In the results, `context` denotes the behavioral baseline, `exact` the prediction with neural activity from the same trial, and `replacement` the prediction with activity from a matched trial. Neural gain is the reduction in held-out mean squared error divided by mean test-set variance across the two velocity components. Percentage error reduction uses baseline mean squared error as its denominator. The file `SOURCE_MAP.txt` identifies the inputs and software for each figure and supplementary analysis.
 
-## Validation without raw recordings
+## Refit a finger model or score fixed reaching models
 
-Run from the repository or extracted release root:
+The file `analysis/finger_and_benchmarks/recordings.json` identifies the raw inputs and their relative paths. To refit the geometry-baseline model for the random-target session on 21 September 2022, run:
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-export PYTHONPATH=src
-export JNE_SOFTWARE_CACHE="$(mktemp -d)"
-export XDG_CACHE_HOME="$JNE_SOFTWARE_CACHE"
-export MPLCONFIGDIR="$JNE_SOFTWARE_CACHE/matplotlib"
+    python analysis/finger_and_benchmarks/fit_model.py 082cdf52763bfc4e RAW_DIRECTORY new_fit
 
-python -m unittest discover -s tests -v
-python scripts/validate_frozen_artifacts.py
-python scripts/build_submission_figures.py --output reproduced
-python scripts/compare_reproduced_artifacts.py \
-  --reference submission_source \
-  --candidate reproduced
-python scripts/validate_submission_artifacts.py
-```
+For the later reaching interval, download the ten Loco recordings named in `analysis/reaching/later_blocks.json`. The following command applies six saved models per recording, for 60 evaluations:
 
-`validate_frozen_artifacts.py` is read-only and checks the submitted frozen
-artifacts against `FROZEN_ARTIFACTS.sha256`. The figure builder deletes and
-writes only the explicitly supplied candidate directory. It never writes to
-`outputs/` or `submission_source/`. The semantic comparator checks table
-structure and numerical values with strict tolerances and checks PDF page
-counts and dimensions while ignoring dynamic PDF metadata. The `reproduced/`
-directory is a local validation output and is not part of the submitted ZIP.
+    python analysis/reaching/replay_reaching.py RAW_DIRECTORY
 
-## Python environments
+Raw recordings are available from the original investigators. [LINK finger movements](https://doi.org/10.48324/dandi.001201/0.251023.2336) · [MC_Maze](https://doi.org/10.48324/dandi.000139/0.220113.0408) · [MC_RTT](https://doi.org/10.48324/dandi.000129/0.241017.1444) · [Indy and Loco reaching](https://doi.org/10.5281/zenodo.3854034)
 
-The frozen analyses were produced in Python 3.12.12 with the exact versions in
-`requirements-original-analysis.txt`, including NumPy 2.4.0. That file is
-retained only as an analysis-provenance record.
-
-The submitted reproduction environment is Python 3.12 with the versions in
-`requirements.txt`, including NumPy 2.3.5. The unit tests, read-only frozen
-artifact validation, isolated figure rebuild, and semantic comparison were
-run in a clean environment before packaging. Their results are documented in
-the accompanying final software validation report. This compatibility
-environment does not change any submitted analysis result.
-
-## Terminology boundary
-
-The internal identifier `causal_history` is a legacy configuration name. It
-denotes lag-matched measured-output history and carries no causal
-interpretation. The manuscript and supplement use the scientific term
-“lag-matched measured-output history.” The legacy identifier is retained in
-frozen outputs to avoid altering result keys or analysis configuration.
-
-## License and data rights
-
-The software and original repository documentation are released under the
-BSD 3-Clause License in `LICENSE`. The public DANDI datasets remain subject to
-their original licenses, including the CC BY 4.0 terms identified in the
-manuscript. This repository does not redistribute raw neural recordings.
+The code is distributed under the [BSD 3-Clause License](LICENSE). The [archived implementation for the original preprint](https://github.com/gwkuqgfkqe/neural-decoder-context-audit/tree/v1.0-jne-submission) preserves that paper's results and figure numbering.
