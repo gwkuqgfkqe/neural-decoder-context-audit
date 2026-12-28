@@ -2,18 +2,33 @@
 
 Motor cortical spiking-band power improved finger velocity predictions beyond the target, starting position and time within the trial in all 38 recording sessions from one macaque. Giving the decoder the preceding 100 ms of measured finger position reduced the additional neural gain in every session. The study also includes matched-trial replacements, simulations and continuous reaching in two other macaques.
 
-[Article on bioRxiv](https://doi.org/10.64898/2026.08.04.742876) · [Complete code and data](https://github.com/gwkuqgfkqe/neural-decoder-context-audit/releases/download/finger-velocity-2026-11/Finger_Velocity_Code_and_Data.zip) · [Source code, session tables and figure data](Finger_Velocity_Analysis.zip)
+[Article on bioRxiv](https://doi.org/10.64898/2026.08.04.742876) · [Saved results](https://github.com/gwkuqgfkqe/neural-decoder-context-audit/releases/tag/finger-velocity-2026-11)
 
-## Reproduce the figures and verify the scores
+## Reproduce the analysis
 
-Download and extract the complete code and data archive. Run the following commands from the directory containing its README. Python 3.12 and the package versions in its requirements file provide the tested environment.
+The December 2026 revision restores fold-specific time caps and the matching inputs for both capped quadratic reaching models. It keeps the November data release and source snapshot intact. Use the corrected estimators in `finger_velocity/` for new fits.
 
+From a checkout of this revision, run the following commands with Python 3.12.
+
+    python prepare_finger_velocity.py analysis_run
+    cd analysis_run
     python -m pip install -r requirements.txt
-    python article/make_figures.py
     python analysis/finger_and_benchmarks/replay_predictions.py
     python analysis/sensitivity/build_tables.py --analysis-root analysis/sensitivity/inputs --output rebuilt_tables
+    python article/make_figures.py
 
-The first analysis command writes three PDFs to `article/figures/`. The second recomputes held-out scores from 346 saved linear predictions and verifies all 460 penalty selections. The third reconstructs nine sensitivity tables from the saved fit outputs. Give it a new output directory. The smaller source archive contains the software and session tables used for the figures. The complete archive adds the fit records, test predictions and reaching model coefficients.
+The preparation step creates a new directory, installs the three corrected Python modules, verifies the November archive and restores the saved results. For offline use, append `--archive PATH/TO/Finger_Velocity_Code_and_Data.zip` to the preparation command. To refit from raw recordings without downloading the saved results, use `--source-only`. From an already prepared directory, start with the requirements step.
+
+The replay checks 460 penalty selections and recomputes scores from 346 saved prediction arrays. Give the sensitivity tables a new output directory. Figure numbers below follow the preprint. The revised manuscript’s supplementary code reproduces its four main and four supplementary figures.
+
+## Refit the capped reaching models
+
+Use a raw recording from the [reaching dataset](https://doi.org/10.5281/zenodo.3854034). For example, with the recording in the working directory, choose new output files and run
+
+    python analysis/reaching/fit_reaching.py loco_20170210_03.mat task_bounded_quadratic task_result.json
+    python analysis/reaching/fit_reaching.py loco_20170210_03.mat history_bounded_quadratic history_result.json
+
+Each fit estimates its cap on the corresponding training subset before quadratic expansion. Matched-block distances use the cap learned from the outer training blocks. The revision preserves the trial and block splits, penalty grid, data, and archived predictions.
 
 ## Figure data
 
