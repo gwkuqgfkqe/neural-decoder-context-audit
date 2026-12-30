@@ -1,0 +1,9 @@
+Setting,Specification
+Ridge penalties,"Each regression used 0.1, 1, 10, 100, 10³, 10⁴ or 10⁵ after centering and scaling predictors on its own training subset. Each baseline regression had its own penalty."
+Inner holdout,"Reserve 20% of training trials, rounded up. When stratification is feasible, increase the holdout to at least the number of conditions. Keep trials or blocks intact."
+Residuals,"Within each neural penalty selection fold, generate training residuals by five-fold cross-validation (four folds for MC_Maze). Refit both baseline regressions on that fold’s training trials to compute the validation residuals."
+Neural correction,"Select the penalty maximizing mean variance-weighted residual R² across the three folds, choosing the smaller penalty on ties. Fit the correction to five-fold residuals from all outer training trials."
+Seed offsets,"Starting at 20260726 for LINK, add 21 for residual folds, 301 for neural selection, 401 for final baseline fits, 501 for trial resampling and 601 for permutations. Within residual fold j (0–4), add 100 + j to the residual seed."
+Nested seeds,"In neural selection fold k (0–2), add 1000 + 100k to the neural selection seed for residual folds. Add a further 50 for that fold’s final baseline fits. Continuous reaching starts at 20261015."
+Test intervals,"Resample whole held-out trials or blocks within condition, retaining predictions and matches. Use 500 draws for nested linear estimates and LINK timing and split comparisons, and 1,000 for exploratory benchmark estimates."
+Date contrasts,"Resample 10,000 times by date, retaining both tasks in each LINK pair. For two-sided task contrasts, compare the absolute mean difference with the values under all 512 sign assignments across the nine dates."
