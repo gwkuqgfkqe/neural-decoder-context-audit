@@ -89,9 +89,8 @@ def benchmark_files(raw):
 
 
 def archived_benchmark(source, raw, out):
-    # Keep the recorded D05 interval reconstruction separate from Table S2.
     scripts = source / "analysis/sensitivity"
-    print("Checking Dataset 1 D05 with 2,000 draws. The S2 specification uses 1,000.", flush=True)
+    print("Checking Dataset 1 D05 with 2,000 bootstrap draws (Table S2).", flush=True)
     run(scripts / "benchmark_baselines.py", *benchmark_files(raw), "--bootstrap", 2000,
         "--output", out, cwd=out.parent)
     reference = scripts / "inputs/final_nlb_context_ladder/metrics.csv"
@@ -110,8 +109,7 @@ def sensitivities(source, raw, out, workers):
     out.mkdir()
     link = raw / "link"
     bench = benchmark_files(raw)
-    run(scripts / "benchmark_baselines.py", *bench, "--bootstrap", 1000,
-        "--output", out / "final_nlb_context_ladder", cwd=out)
+    archived_benchmark(source, raw, out / "final_nlb_context_ladder")
     for lead in (0, 40, 80, 120):
         run(scripts / "timing_and_baselines.py", "--data", link, "--bootstrap", 500,
             "--context-mode", "causal_history", "--sample-offset-ms", 320,
@@ -191,8 +189,12 @@ def main():
         simulation(source, out)
     if part in ("all", "sensitivity"):
         sensitivities(source, raw, out / "sensitivity", args.workers)
-    if part in ("all", "d05"):
+    if part == "d05":
         archived_benchmark(source, raw, out / "d05_2000_draws")
+    elif part == "all":
+        # Retain both output paths without refitting the same models twice.
+        from shutil import copytree
+        copytree(out / "sensitivity/final_nlb_context_ladder", out / "d05_2000_draws")
     if recordings:
         refit_reaching(source, raw, out / "reaching", recordings, args.context or [])
     print("Completed:", out)

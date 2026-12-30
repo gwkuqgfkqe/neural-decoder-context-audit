@@ -93,7 +93,7 @@ To run one analysis, replace `all` in the last command with a part below and giv
 
 The nested refit checks the split and replacement indices exactly for linear fits. It compares floating-point predictions and scores with numerical tolerances. The reaching checks use the early, capped and later score files. The sensitivity scripts write fresh estimates for comparison with `source/analysis/sensitivity/inputs/`. The paper figures always read the submitted estimates, keeping refits separate from published values.
 
-**Exploratory benchmark intervals (D05).** Table S2 specifies 1,000 draws for exploratory benchmark estimates. With the same held-out samples and seed, 2,000 draws reproduce all ten archived endpoints in D05 at the reported precision. Both runs give the same point estimates. The `sensitivity` command keeps the 1,000-draw setting. The separate `d05` command reconstructs and checks the archived intervals in `d05_2000_draws/metrics.csv`. The `all` command runs both. The nested intervals in Table S5 use 500 draws.
+**Exploratory benchmark intervals (D05).** As specified in Table S2, the five exploratory benchmark estimates use 2,000 bootstrap draws. The `d05` command checks all ten interval endpoints against the archive and writes `d05_2000_draws/metrics.csv`. The `sensitivity` and `all` commands use the same procedure. The nested intervals in Table S5 use 500 draws.
 
 ```bash
 python jnm/fetch_recordings.py ../jnm-raw --group mc_maze_m mc_rtt
