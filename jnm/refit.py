@@ -82,13 +82,34 @@ def simulation(source, out):
     print("Verified 20 shared geometry fits.", flush=True)
 
 
+def benchmark_files(raw):
+    def unique(prefix):
+        return raw / next(p for p in MANIFEST if p.startswith(prefix))
+    return ["--maze", unique("mc_maze_m/"), "--rtt", unique("mc_rtt/")]
+
+
+def archived_benchmark(source, raw, out):
+    # Keep the recorded D05 interval reconstruction separate from Table S2.
+    scripts = source / "analysis/sensitivity"
+    print("Checking Dataset 1 D05 with 2,000 draws. The S2 specification uses 1,000.", flush=True)
+    run(scripts / "benchmark_baselines.py", *benchmark_files(raw), "--bootstrap", 2000,
+        "--output", out, cwd=out.parent)
+    reference = scripts / "inputs/final_nlb_context_ladder/metrics.csv"
+    index = ["dataset", "context_mode"]
+    new = pd.read_csv(out / "metrics.csv").set_index(index).sort_index()
+    old = pd.read_csv(reference).set_index(index).sort_index()
+    pd.testing.assert_index_equal(new.index, old.index)
+    for column in ("context_r2", "delta_innovation_r2", "delta_innovation_r2_context_matched",
+                   "delta_innovation_r2_ci_low", "delta_innovation_r2_ci_high"):
+        np.testing.assert_allclose(new[column], old[column], rtol=1e-7, atol=1e-8, err_msg=column)
+    print("Verified the five archived exploratory gains and intervals.", flush=True)
+
+
 def sensitivities(source, raw, out, workers):
     scripts = source / "analysis/sensitivity"
     out.mkdir()
     link = raw / "link"
-    def unique(prefix):
-        return raw / next(p for p in MANIFEST if p.startswith(prefix))
-    bench = ["--maze", unique("mc_maze_m/"), "--rtt", unique("mc_rtt/")]
+    bench = benchmark_files(raw)
     run(scripts / "benchmark_baselines.py", *bench, "--bootstrap", 1000,
         "--output", out / "final_nlb_context_ladder", cwd=out)
     for lead in (0, 40, 80, 120):
@@ -116,7 +137,7 @@ def main():
     parser.add_argument("raw", type=Path, help="Directory populated by fetch_recordings.py")
     parser.add_argument("output", type=Path, help="New output directory")
     selection = parser.add_mutually_exclusive_group(required=True)
-    selection.add_argument("--part", choices=["primary", "nested", "shared", "sensitivity", "reaching",
+    selection.add_argument("--part", choices=["primary", "nested", "shared", "sensitivity", "d05", "reaching",
                                               "all", "LINK", "MC_Maze", "MC_RTT", "synthetic"])
     selection.add_argument("--fit", nargs="+", help="Specific identifiers in fits.json")
     parser.add_argument("--recording", nargs="+", help="Reaching basenames, for --part reaching")
@@ -148,6 +169,8 @@ def main():
             requirements.update(p for p in MANIFEST if p.startswith(prefix))
     if part in ("all", "sensitivity"):
         requirements.update(p for p in MANIFEST if p.startswith(("link/", "mc_rtt/", "mc_maze_m/")))
+    if part == "d05":
+        requirements.update(p for p in MANIFEST if p.startswith(("mc_rtt/", "mc_maze_m/")))
     recordings = []
     if part in ("all", "reaching"):
         recordings = [p for p in MANIFEST if p.startswith("reaching/") and
@@ -168,6 +191,8 @@ def main():
         simulation(source, out)
     if part in ("all", "sensitivity"):
         sensitivities(source, raw, out / "sensitivity", args.workers)
+    if part in ("all", "d05"):
+        archived_benchmark(source, raw, out / "d05_2000_draws")
     if recordings:
         refit_reaching(source, raw, out / "reaching", recordings, args.context or [])
     print("Completed:", out)

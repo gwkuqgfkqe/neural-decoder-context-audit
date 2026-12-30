@@ -88,9 +88,17 @@ To run one analysis, replace `all` in the last command with a part below and giv
 | `nested` | All 460 jobs in `source/analysis/finger_and_benchmarks/fits.json`, including the primary fits. Use `LINK`, `MC_Maze`, `MC_RTT` or `synthetic` for a single dataset. Each job has a separate directory under `nested/`. |
 | `shared` | The 20 shared-geometry simulation fits for Fig. 3B–C, with results in `shared_geometry_output/results.json`. Like `synthetic`, this requires no recordings. |
 | `sensitivity` | The exploratory benchmark ladder, timing and quadratic controls, estimator families, matched-trial ranks and random-feature settings in `sensitivity/`. Requires the `link`, `mc_maze_m` and `mc_rtt` download groups. |
+| `d05` | Reproduce the five exploratory gain intervals in Dataset 1, D05, using the two benchmark recordings. See the resampling details below. |
 | `reaching` | Six early models per recording, 120 fits in total. For the ten Loco dates, the script freezes the early coefficients, verifies their early scores and evaluates 60 later predictions. Outputs are in `reaching/`. |
 
 The nested refit checks the split and replacement indices exactly for linear fits. It compares floating-point predictions and scores with numerical tolerances. The reaching checks use the early, capped and later score files. The sensitivity scripts write fresh estimates for comparison with `source/analysis/sensitivity/inputs/`. The paper figures always read the submitted estimates, keeping refits separate from published values.
+
+**Exploratory benchmark intervals (D05).** Table S2 specifies 1,000 draws for exploratory benchmark estimates. With the same held-out samples and seed, 2,000 draws reproduce all ten archived endpoints in D05 at the reported precision. Both runs give the same point estimates. The `sensitivity` command keeps the 1,000-draw setting. The separate `d05` command reconstructs and checks the archived intervals in `d05_2000_draws/metrics.csv`. The `all` command runs both. The nested intervals in Table S5 use 500 draws.
+
+```bash
+python jnm/fetch_recordings.py ../jnm-raw --group mc_maze_m mc_rtt
+python jnm/refit.py ../jnm-audit/source ../jnm-raw ../jnm-d05 --part d05
+```
 
 **One reaching example.** The first analysis fits a new model and tests it on both intervals. The second scores the six archived models on the later blocks without fitting.
 
